@@ -4,7 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
 
 Route::get('/', function () {
-    return view('welcome');
+    $name = "Antra";
+    $age = 27;
+    return view('pages.about', ['name' => $name, 'age' => $age]);
 });
 
 Route::get('/books', [BookController::class, 'index']);
